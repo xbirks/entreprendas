@@ -98,7 +98,7 @@ export default function ProtectorTrajeFalleraPage() {
                         </ul>
 
                         <div className="cf-hero__price-row">
-                            <span className="cf-hero__size">Mujer y niña</span>
+                            <span className="cf-hero__size">Mujer o niña</span>
                             <span className="cf-hero__price">35€</span>
                         </div>
 

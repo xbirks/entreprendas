@@ -1,6 +1,7 @@
 import "./style.scss";
 import Header from './components/header.jsx';
 import Footer from "./components/footer.jsx";
+import { Analytics } from "@vercel/analytics/next";
 import './globals.css';
 
 
@@ -162,6 +163,7 @@ export default function RootLayout({ children }) {
           <Header />
           {children}
           <Footer />
+          <Analytics />
         </div>
       </body>
     </html>
