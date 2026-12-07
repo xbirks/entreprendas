@@ -1,68 +1,211 @@
 @import '../styles/variables.scss';
 
-// ─── HERO SECTION ────────────────────────────────────────────────────────────
+// Landing del cubrefaldas impermeable.
+// Mobile first; a partir de 860px pasa a dos columnas.
 
-.protector-hero {
-    // Mobile: single column
+$cf-desktop: 860px;
+$cf-radius: 14px;
+$cf-crema: #f6f1e7;
+$cf-serif: var(--font-lora), Georgia, serif;
+
+@mixin cf-serif {
+    font-family: $cf-serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+@mixin cf-desktop {
+    @media only screen and (min-width: $cf-desktop) {
+        @content;
+    }
+}
+
+// ─── CONTENEDOR ──────────────────────────────────────────────────────────
+
+.protector-page {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 32px;
+    padding-bottom: 0;
+
+    @include cf-desktop {
+        padding-top: 48px;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    section {
+        margin-bottom: 96px;
+
+        @include cf-desktop {
+            margin-bottom: 140px;
+        }
+
+        &:last-child {
+            margin-bottom: 96px;
+        }
+    }
+}
+
+// ─── PIEZAS COMUNES ──────────────────────────────────────────────────────
+
+.cf-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: $cf-radius;
+    background: #e9ece6;
+}
+
+.cf-h2 {
+    font-family: $halyard;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.05;
+    color: $botella;
+    margin-bottom: 20px;
+
+    span {
+        @include cf-serif;
+        font-size: 1.05em;
+        color: #2f8a55;
+    }
+
+    @include cf-desktop {
+        font-size: 46px;
+    }
+}
+
+.cf-p {
+    font-family: $neue;
+    font-size: 17px;
+    line-height: 1.6;
+    color: $botella;
+
+    strong {
+        font-weight: 700;
+    }
+
+    @include cf-desktop {
+        font-size: 19px;
+    }
+}
+
+.cf-section-head {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    text-align: center;
+
+    .cf-h2 {
+        text-align: center;
+    }
+
+    @include cf-desktop {
+        margin-bottom: 56px;
+
+        &--left {
+            margin-left: 0;
+            text-align: left;
+            max-width: 760px;
+
+            .cf-h2 {
+                text-align: left;
+            }
+        }
+    }
+}
+
+.cf-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 32px;
+    border-radius: 28px;
+    font-family: $halyard;
+    font-size: 18px;
+    text-decoration: none;
+    transition: $transition-short;
+
+    &__icon {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+    }
+
+    &--dark {
+        background: $botella;
+        color: #fff;
+
+        &:hover {
+            background: $esmeralda;
+            color: $botella;
+        }
+    }
+
+    &--light {
+        background: $esmeralda;
+        color: $botella;
+
+        &:hover {
+            background: #fff;
+        }
+    }
+}
+
+// ─── HERO ────────────────────────────────────────────────────────────────
+
+.cf-hero {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    gap: 32px;
     max-width: 480px;
-    margin: 0 auto;
-    padding-bottom: 8px;
+    margin-left: auto;
+    margin-right: auto;
 
-    // ── Desktop: two-column grid ───────────────────────────────────────────────
-    @media only screen and (min-width: 860px) {
+    @include cf-desktop {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-        align-items: start;
-        gap: 0 64px;
-        max-width: 1100px;
-        padding-bottom: 0;
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+        align-items: center;
+        gap: 72px;
+        max-width: none;
     }
 
-    // ── Product image ────────────────────────────────────────────────────────
-    &__img-wrap {
+    &__media {
         position: relative;
-        border-radius: 25px;
-        overflow: hidden;
-        background: #f0f0ec;
-        margin-bottom: 32px;
-
-        @media only screen and (min-width: 860px) {
-            margin-bottom: 0;
-            border-radius: 30px;
-            // Sticky so image stays in view while scrolling the right column
-            position: sticky;
-            top: 100px;
-            align-self: start;
-        }
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
     }
 
-    &__img {
-        width: 100%;
-        height: auto;
-        display: block;
-        object-fit: cover;
-        border-radius: 25px;
-
-        @media only screen and (min-width: 860px) {
-            border-radius: 30px;
-        }
+    &__video {
+        box-shadow: 0 24px 60px rgba(20, 72, 53, 0.18);
     }
 
     &__badge {
         position: absolute;
         top: 16px;
-        right: 16px;
+        left: 16px;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         background: #fff;
-        border: 1px solid #d9d9d9;
         border-radius: 20px;
-        padding: 5px 12px;
+        padding: 6px 12px;
         font-family: $halyard;
         font-size: 12px;
         color: $botella;
@@ -73,291 +216,510 @@
         height: 8px;
         border-radius: 50%;
         background: $esmeralda;
-        flex-shrink: 0;
     }
 
-    // ── Right-side info column (desktop only wrapper) ────────────────────────
+    @media only screen and (max-width: #{$cf-desktop - 1px}) {
+        gap: 24px;
+
+        &__media {
+            width: 100%;
+            max-width: none;
+        }
+
+        // Ancho completo y recortado por arriba: lo que importa es el bajo de la falda.
+        &__video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 4;
+            object-position: center bottom;
+        }
+    }
+
     &__info {
         display: flex;
         flex-direction: column;
         align-items: stretch;
+        text-align: center;
 
-        @media only screen and (min-width: 860px) {
-            padding-top: 8px;
+        @include cf-desktop {
+            text-align: left;
+            align-items: flex-start;
         }
     }
 
-    // ── Headings & copy ──────────────────────────────────────────────────────
     &__title {
         font-family: $halyard;
-        font-size: 40px;
+        // En móvil, proporcional al ancho para que «impermeable» llene la columna.
+        font-size: min(16vw, 72px);
         font-weight: 400;
-        line-height: 0.93;
+        line-height: 0.92;
         color: $botella;
         text-align: center;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
 
         span {
-            color: $esmeralda;
+            @include cf-serif;
+            font-size: 1.05em;
+            display: block;
+            color: #2f8a55;
         }
 
-        @media only screen and (min-width: 860px) {
-            font-size: 62px;
-            text-align: left;
-            line-height: 0.92;
-            margin-bottom: 28px;
-        }
-
-        @include media600px {
-            font-size: 32px;
-        }
-    }
-
-    &__features {
-        font-family: $halyard;
-        font-size: 12pt;
-        font-weight: 400;
-        color: #000;
-        text-align: center;
-        line-height: 1.5;
-        margin-bottom: 28px;
-
-        strong {
-            font-weight: 700;
-        }
-
-        @media only screen and (min-width: 860px) {
+        @include cf-desktop {
+            font-size: 64px;
             text-align: left;
         }
     }
 
-    &__label {
-        font-family: $halyard;
-        font-size: 16px;
+    &__lead {
+        font-family: $neue;
+        font-size: 17px;
+        line-height: 1.55;
         color: $botella;
-        margin-bottom: 14px;
+        margin-bottom: 20px;
 
-        @media only screen and (min-width: 860px) {
-            font-size: 17px;
+        @include cf-desktop {
+            font-size: 19px;
         }
     }
 
-    // ── Size selector ────────────────────────────────────────────────────────
-    &__sizes {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-bottom: 24px;
+    &__tags {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 28px;
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1.5px solid $botella;
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-family: $halyard;
+            font-size: 15px;
+            line-height: 1.2;
+            color: $botella;
+
+            &::before {
+                content: '';
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: $esmeralda;
+                flex-shrink: 0;
+            }
+        }
+
+        @include cf-desktop {
+            li {
+                font-size: 16px;
+                padding: 10px 18px;
+            }
+        }
     }
 
-    &__size-row {
+    &__price-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        width: 100%;
+        border-top: 1px solid rgba(20, 72, 53, 0.2);
+        border-bottom: 1px solid rgba(20, 72, 53, 0.2);
+        padding: 14px 0;
+        margin-bottom: 24px;
     }
 
-    &__size-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 48px;
-        width: 157px;
-        border-radius: 24px;
+    &__size {
         font-family: $halyard;
-        font-size: 18px;
-        font-weight: 400;
-        transition: $transition-short;
-        flex-shrink: 0;
-        cursor: pointer;
-        appearance: none;
-        outline: none;
-        border: none;
-
-        &--filled {
-            background: $esmeralda;
-            border: 1.5px solid $esmeralda;
-            color: $botella;
-
-            &:hover {
-                background: darken(#41d27d, 8%);
-                border-color: darken(#41d27d, 8%);
-            }
-        }
-
-        &--outline {
-            background: transparent;
-            border: 1.5px solid $botella;
-            color: $botella;
-
-            &:hover {
-                background: rgba(#144835, 0.06);
-            }
-        }
+        font-size: 17px;
+        color: $botella;
     }
 
     &__price {
-        font-family: $halyard;
-        font-size: 32px;
-        font-weight: 400;
+        @include cf-serif;
+        font-size: 40px;
         color: $botella;
         line-height: 1;
-        text-align: right;
-        flex-shrink: 0;
     }
 
-    // ── CTA button ───────────────────────────────────────────────────────────
-    &__cta {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 48px;
-        border-radius: 24px;
-        background: $botella;
-        color: #fff;
+    .cf-cta {
+        width: 100%;
+    }
+
+    &__note {
+        font-family: $neue;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #3f6250;
+        margin-top: 14px;
+    }
+}
+
+// ─── LA SOLUCIÓN ─────────────────────────────────────────────────────────
+
+.cf-cards {
+    // Móvil: carrusel horizontal
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    margin: 0 -5.5%;
+    padding-left: 5.5%;
+    padding-right: 5.5%;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @include cf-desktop {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        align-items: start;
+    }
+}
+
+.cf-card {
+    scroll-snap-align: center;
+
+    @include cf-desktop {
+        &:nth-child(2) {
+            margin-top: 64px;
+        }
+
+        &:nth-child(3) {
+            margin-top: 128px;
+        }
+    }
+
+    h3 {
         font-family: $halyard;
-        font-size: 18px;
         font-weight: 400;
-        text-decoration: none;
-        transition: $transition-short;
-        margin-bottom: 12px;
-
-        &:hover {
-            background: $esmeralda;
-            color: $botella;
-        }
+        font-size: 26px;
+        color: $botella;
+        margin: 20px 0 8px;
     }
 
-    &__disclaimer {
-        font-family: $halyard;
-        font-size: 12px;
-        color: #698e6a;
-        text-align: center;
-        line-height: 1.4;
-        margin-bottom: 40px;
+    &__num {
+        @include cf-serif;
+        font-size: inherit;
+        color: #2f8a55;
+        margin-right: 10px;
     }
-}
 
-// ─── DIVIDER ─────────────────────────────────────────────────────────────────
-
-.protector-hero__divider {
-    border: none;
-    border-top: 1px solid #000;
-    max-width: 480px;
-    margin: 0 auto 60px;
-
-    @media only screen and (min-width: 860px) {
-        max-width: 1100px;
-        margin-top: 60px;
+    p {
+        font-family: $neue;
+        font-size: 17px;
+        line-height: 1.5;
+        color: #3f6250;
     }
 }
 
-// ─── MAIN PAGE WRAPPER ───────────────────────────────────────────────────────
+// ─── FOTOS REALES ────────────────────────────────────────────────────────
 
-.protector-page {
-    width: 70%;
-    margin: 0 auto;
-    padding-top: 5vh;
-    padding-bottom: 15vh;
+.cf-real__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -5.5%;
+    padding: 0 5.5%;
+    scrollbar-width: none;
 
-    @include media2200px {
-        width: 80%;
+    &::-webkit-scrollbar {
+        display: none;
     }
 
-    @include media1200px {
-        width: 90%;
+    img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 14px;
+        scroll-snap-align: center;
     }
 
-    .content-block {
-        max-width: 800px;
-        margin: 0 auto;
+    @include cf-desktop {
+        grid-auto-flow: row;
+        grid-template-columns: 1.25fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 20px;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
 
-        p {
-            color: $botella;
-            font-family: $neue;
-            font-size: 18px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 1.6;
-            margin-bottom: 30px;
-
-            @include media600px {
-                font-size: 16px;
-            }
-
-            strong {
-                font-weight: 700;
-            }
+        img {
+            object-fit: cover;
         }
 
-        .img-container {
-            margin: 50px 0;
-            width: 100%;
+        // Grande a la izquierda; a la derecha, dos cuadradas arriba y una apaisada abajo.
+        .cf-real__img--main {
+            grid-row: 1 / span 2;
+            aspect-ratio: auto;
+            height: 100%;
+            object-position: center 42%;
+        }
 
-            img {
-                width: 100%;
-                height: auto;
-                border-radius: 30px;
-                display: block;
-                object-fit: cover;
-                max-height: 600px;
+        .cf-real__img--a,
+        .cf-real__img--b {
+            aspect-ratio: 1 / 1;
+        }
 
-                @include media600px {
-                    border-radius: 20px;
-                    max-height: 400px;
+        .cf-real__img--c {
+            grid-column: 2 / span 2;
+            aspect-ratio: 2.1 / 1;
+            object-position: center 70%;
+        }
+    }
+}
+
+// ─── PASOS ───────────────────────────────────────────────────────────────
+
+.cf-steps {
+    &__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0;
+
+        @include cf-desktop {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        li {
+            border-top: 1px solid rgba(20, 72, 53, 0.2);
+            padding: 20px 0;
+
+            @include cf-desktop {
+                border-top: 0;
+                border-left: 1px solid rgba(20, 72, 53, 0.2);
+                padding: 0 32px;
+
+                &:first-child {
+                    border-left: 0;
+                    padding-left: 0;
                 }
             }
         }
 
-        .cta-section {
-            margin: 40px 0;
-            display: flex;
-            justify-content: center;
+        h3 {
+            font-family: $halyard;
+            font-weight: 400;
+            font-size: 21px;
+            color: $botella;
+            margin: 14px 0 6px;
+        }
+
+        p {
+            font-family: $neue;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #3f6250;
+        }
+    }
+
+    &__num {
+        @include cf-serif;
+        display: block;
+        font-size: 56px;
+        line-height: 1;
+        color: #2f8a55;
+    }
+}
+
+// ─── CIERRE ──────────────────────────────────────────────────────────────
+
+.cf-final {
+    // A sangre: ocupa todo el ancho de la pantalla.
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background: $botella;
+    padding: 56px 5vw 64px;
+    overflow: hidden;
+
+    @include cf-desktop {
+        padding: 72px 5vw;
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        text-align: center;
+
+        @include cf-desktop {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 400px;
+            align-items: center;
+            gap: 48px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: left;
+        }
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @include cf-desktop {
+            align-items: flex-start;
+        }
+    }
+
+    &__title {
+        font-family: $halyard;
+        font-weight: 400;
+        font-size: 28px;
+        line-height: 1;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 36px;
+
+        span {
+            @include cf-serif;
+            display: block;
+            margin-top: 12px;
+            font-size: 13.5vw;
+            line-height: 1;
+            color: $esmeralda;
+            text-wrap: balance;
+        }
+
+        @include cf-desktop {
+            font-size: 40px;
+            text-align: left;
+            margin-bottom: 48px;
+
+            span {
+                margin-top: 16px;
+                font-size: min(7.4vw, 124px);
+                line-height: 0.98;
+            }
+        }
+    }
+
+    &__media {
+        width: 100%;
+        max-width: 280px;
+
+        @include cf-desktop {
+            max-width: none;
+        }
+    }
+}
+// ─── GUÍA (texto SEO) ────────────────────────────────────────────────────
+
+.cf-guide {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: left;
+
+    .cf-h2 {
+        text-align: left;
+    }
+
+    h3 {
+        @include cf-serif;
+        font-size: 26px;
+        line-height: 1.2;
+        color: #2f8a55;
+        margin: 48px 0 12px;
+
+        @include cf-desktop {
+            font-size: 30px;
+        }
+    }
+
+    &__ficha {
+        margin: 8px 0 16px;
+        border-top: 1px solid rgba(20, 72, 53, 0.2);
+
+        > div {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(20, 72, 53, 0.2);
+
+            @include cf-desktop {
+                grid-template-columns: 170px minmax(0, 1fr);
+                gap: 24px;
+            }
+        }
+
+        dt {
+            font-family: $halyard;
+            font-size: 16px;
+            color: #2f8a55;
+        }
+
+        dd {
+            margin: 0;
+            text-wrap: pretty;
+            font-family: $neue;
+            font-size: 16px;
+            line-height: 1.5;
+            color: $botella;
         }
     }
 }
 
-// ─── INLINE CTA BUTTON (article body) ────────────────────────────────────────
+// ─── BOTÓN FIJO (solo móvil) ─────────────────────────────────────────────
 
-.protector-cta-inline {
-    display: inline-flex;
+.cf-sticky {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    display: flex;
     align-items: center;
     justify-content: center;
-    height: 48px;
-    padding: 0 40px;
-    border-radius: 24px;
+    height: 52px;
+    border-radius: 26px;
+    background: $esmeralda;
+    color: $botella;
     font-family: $halyard;
-    font-size: 18px;
-    font-weight: 400;
+    font-size: 17px;
     text-decoration: none;
-    transition: $transition-short;
-
-    @include media600px {
-        height: 44px;
-        font-size: 16px;
-        padding: 0 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    &__price {
+        margin-left: 12px;
+        padding-left: 12px;
+        border-left: 1px solid rgba(20, 72, 53, 0.35);
     }
 
-    &--filled {
-        background: $esmeralda;
-        border: 1.5px solid $esmeralda;
-        color: $botella;
 
-        &:hover {
-            background: $botella;
-            border-color: $botella;
-            color: $esmeralda;
-        }
+    @include cf-desktop {
+        display: none;
     }
+}
 
-    &--outline {
-        background: transparent;
-        border: 1.5px solid $botella;
-        color: $botella;
+// El bloque final usa 100vw: que la barra de scroll de escritorio no provoque scroll horizontal.
+body:has(.cf-final) {
+    overflow-x: clip;
+}
 
-        &:hover {
-            background: $botella;
-            color: $esmeralda;
-        }
+// Deja sitio al final para que la barra fija no tape el pie.
+@media only screen and (max-width: #{$cf-desktop - 1px}) {
+    body:has(.cf-sticky) {
+        padding-bottom: 84px;
     }
 }
