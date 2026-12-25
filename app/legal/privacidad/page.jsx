@@ -18,7 +18,7 @@ export default function Privacidad() {
           Nombre: <strong>Entre Prendas</strong><br />
           Dirección: <strong>Pl. Rafael Atard, 20A, piso 2 puerta 3</strong><br />
           Teléfono: <strong>680 593 195</strong><br />
-          Correo Electrónico: <strong>hola@soyandres.es</strong><br />
+          Correo Electrónico: <strong>andresortega@ermo.es</strong><br />
           Responsable: <strong>Andrés Ortega Montoya</strong>
         </p>
 
@@ -61,7 +61,7 @@ export default function Privacidad() {
         </ul>
         <p className="p_pol">Para ejercer estos derechos, puede contactarnos a través de:</p>
         <ul className="p_pol">
-          <li>Correo Electrónico: hola@soyandres.es</li>
+          <li>Correo Electrónico: andresortega@ermo.es</li>
           <li>Teléfono: 680 593 195</li>
         </ul>
 
@@ -79,7 +79,7 @@ export default function Privacidad() {
         <ul className="p_pol">
           <li>Dirección: Pl. Rafael Atard, 20A, piso 2 puerta 3</li>
           <li>Teléfono: 680 593 195</li>
-          <li>Correo Electrónico: hola@soyandres.es</li>
+          <li>Correo Electrónico: andresortega@ermo.es</li>
         </ul>
 
       </div>

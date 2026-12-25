@@ -90,7 +90,7 @@ export default function PreciosLayout({ children }) {
     name: "Entre Prendas",
     url: "https://www.entreprendas.es",
     logo: "https://www.entreprendas.es/seo/favicon_500x500.png",
-    email: "hola@soyandres.es",
+    email: "andresortega@ermo.es",
     telephone: "+34680593195",
     sameAs: [
       "https://www.facebook.com/entreprendas.es",
@@ -106,7 +106,7 @@ export default function PreciosLayout({ children }) {
     url: "https://www.entreprendas.es",
     image: "https://www.entreprendas.es/seo/meta-1200x630.jpg",
     telephone: "+34680593195",
-    email: "hola@soyandres.es",
+    email: "andresortega@ermo.es",
     priceRange: "€",
     address: {
       "@type": "PostalAddress",

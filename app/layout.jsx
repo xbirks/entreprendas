@@ -126,7 +126,7 @@ export default function RootLayout({ children }) {
                 "@type": "Organization",
                 "name": "Entre Prendas",
                 "description": "Arreglo de ropa BARATO en Valencia con 10 años de experiencia",
-                "email": "hola@soyandres.es",
+                "email": "andresortega@ermo.es",
                 "logo": "https://www.entreprendas.es/seo/favicon_500x500.png",
                 "url": "https://www.entreprendas.es"
               },

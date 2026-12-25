@@ -40,7 +40,7 @@ export default function CatarrojaLayout({ children }) {
     "description": `Servicio profesional de arreglo de ropa en ${municipio} con 10 años de experiencia. Ajustes, composturas y arreglos de todo tipo de prendas.`,
     "url": "https://www.entreprendas.es/municipios/catarroja",
     "telephone": "+34680593195",
-    "email": "hola@soyandres.es",
+    "email": "andresortega@ermo.es",
     "image": "https://www.entreprendas.es/seo/meta-1200x630.jpg",
     "address": {
       "@type": "PostalAddress",
