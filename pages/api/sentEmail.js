@@ -11,7 +11,14 @@ export const config = {
   },
 };
 
+// Las fotos llegan de desconocidos: solo se abren JPEG, PNG y WebP, sea cual sea el tipo declarado.
+sharp.block({ operation: ['VipsForeignLoad'] });
+sharp.unblock({
+  operation: ['VipsForeignLoadJpeg', 'VipsForeignLoadPng', 'VipsForeignLoadWebp'],
+});
+
 const MAX_IMAGES = 8;
+const MAX_INPUT_PIXELS = 25_000_000;
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/heic', 'image/webp']);
 
 const escapeHtml = (s = '') =>
@@ -42,7 +49,7 @@ export default async function handler(req, res) {
   if (!acceptedPolicy) {
     return res.status(400).json({ message: 'Debes aceptar la política de privacidad.' });
   }
-  if (!tel || !isCleanText(name, 80) || !isCleanText(service, 500)) {
+  if (!tel || !isCleanText(name, { maxLength: 80 }) || !isCleanText(service, { maxLength: 1000, maxLinks: 2 })) {
     return res.status(400).json({ message: 'Revisa los datos del formulario.' });
   }
   if (!Array.isArray(images) || images.length > MAX_IMAGES) {
@@ -59,29 +66,22 @@ export default async function handler(req, res) {
     },
   });
 
-  const attachments = (
-    await Promise.all(
-      images.map(async (image, index) => {
-        const matches = typeof image === 'string' && image.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
-        if (!matches) return null;
+  // De una en una, para no disparar la memoria.
+  const attachments = [];
+  for (const [index, image] of images.entries()) {
+    const matches = typeof image === 'string' && image.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+    if (!matches || !ALLOWED_MIME.has(matches[1].toLowerCase())) continue;
 
-        const mime = matches[1].toLowerCase();
-        if (!ALLOWED_MIME.has(mime)) return null;
-
-        let buffer = Buffer.from(matches[2], 'base64');
-        try {
-          buffer = await sharp(buffer).resize(900).jpeg({ quality: 40 }).toBuffer();
-        } catch {
-          return null;
-        }
-
-        return {
-          filename: `Image${index + 1}.jpeg`,
-          content: buffer,
-        };
-      })
-    )
-  ).filter(Boolean);
+    try {
+      const content = await sharp(Buffer.from(matches[2], 'base64'), { limitInputPixels: MAX_INPUT_PIXELS })
+        .resize({ width: 900, height: 1600, fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 40 })
+        .toBuffer();
+      attachments.push({ filename: `Image${index + 1}.jpeg`, content });
+    } catch (error) {
+      console.error(`Foto ${index + 1} descartada:`, error.message);
+    }
+  }
 
   const safeName = escapeHtml(name);
   const safeTel = escapeHtml(tel);

@@ -109,8 +109,8 @@ function ContactForm() {
           value={formData.tel}
           onChange={handleChange}
           required
-          maxLength="9"
-          pattern="[6-9][0-9]{8}"
+          maxLength="20"
+          pattern="[0-9 .+\(\)\-]{9,20}"
         />
 
 

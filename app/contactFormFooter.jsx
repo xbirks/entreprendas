@@ -32,8 +32,8 @@ function FooterForm() {
                 value={tel}
                 onChange={(e) => setTel(e.target.value)}
                 placeholder="Tu teléfono"
-                required maxLength="9"
-                pattern="[6-9][0-9]{8}"
+                required maxLength="20"
+                pattern="[0-9 .+\(\)\-]{9,20}"
             />
             <input
               type="text"
