@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 function FooterForm() {
     const [tel, setTel] = useState('');
+    const [trap, setTrap] = useState(''); // Trampa para bots
     const [status, setStatus] = useState(''); // Añadido para manejar los estados de éxito o error
 
     const handleSubmit = async (event) => {
@@ -14,7 +15,7 @@ function FooterForm() {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ tel })
+            body: JSON.stringify({ tel, contact_extra: trap })
         });
 
         if (response.ok) {
@@ -32,6 +33,17 @@ function FooterForm() {
                 onChange={(e) => setTel(e.target.value)}
                 placeholder="Tu teléfono"
                 required maxLength="9"
+                pattern="[6-9][0-9]{8}"
+            />
+            <input
+              type="text"
+              name="contact_extra"
+              value={trap}
+              onChange={(e) => setTrap(e.target.value)}
+              style={{ display: 'none' }}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
             />
             <button type="submit" className="form__send-button">
                 <p>Enviar</p>

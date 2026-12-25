@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { rateLimit } from '../../lib/rateLimit';
+import { isSameOrigin, isTrapFilled, normalizePhone } from '../../lib/formGuard';
 
 const escapeHtml = (s = '') =>
     String(s)
@@ -19,8 +20,12 @@ export default async function handler(req, res) {
         return res.status(429).json({ message: 'Demasiados intentos, espera unos minutos.' });
     }
 
-    const { tel } = req.body || {};
-    if (!tel || typeof tel !== 'string' || tel.length > 20) {
+    if (!isSameOrigin(req) || isTrapFilled(req.body)) {
+        return res.status(400).json({ message: 'Petición no válida.' });
+    }
+
+    const tel = normalizePhone(req.body?.tel);
+    if (!tel) {
         return res.status(400).json({ message: 'Teléfono no válido.' });
     }
 

@@ -1,6 +1,7 @@
 import sharp from 'sharp';
 import nodemailer from 'nodemailer';
 import { rateLimit } from '../../lib/rateLimit';
+import { isCleanText, isSameOrigin, isTrapFilled, normalizePhone } from '../../lib/formGuard';
 
 export const config = {
   api: {
@@ -31,13 +32,18 @@ export default async function handler(req, res) {
     return res.status(429).json({ message: 'Demasiados intentos, espera unos minutos.' });
   }
 
-  const { name, tel, service, images = [], acceptedPolicy } = req.body || {};
+  if (!isSameOrigin(req) || isTrapFilled(req.body)) {
+    return res.status(400).json({ message: 'Petición no válida.' });
+  }
+
+  const { name, service, images = [], acceptedPolicy } = req.body || {};
+  const tel = normalizePhone(req.body?.tel);
 
   if (!acceptedPolicy) {
     return res.status(400).json({ message: 'Debes aceptar la política de privacidad.' });
   }
-  if (!name || !tel || !service) {
-    return res.status(400).json({ message: 'Faltan campos obligatorios.' });
+  if (!tel || !isCleanText(name, 80) || !isCleanText(service, 500)) {
+    return res.status(400).json({ message: 'Revisa los datos del formulario.' });
   }
   if (!Array.isArray(images) || images.length > MAX_IMAGES) {
     return res.status(400).json({ message: `Máximo ${MAX_IMAGES} imágenes.` });

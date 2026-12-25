@@ -12,6 +12,7 @@ function ContactForm() {
     email: '', // Nuevo campo de correo electrónico
     service: '',
     location: '',
+    contact_extra: '', // Trampa para bots
     images: [] 
   });
   const [acceptedPolicy, setAcceptedPolicy] = useState(false);
@@ -67,7 +68,7 @@ function ContactForm() {
 
       if (response.ok) {
         setStatus('success');
-        setFormData({ name: '', tel: '', email: '', service: '', location: '', images: [] }); // Resetear formulario incluyendo email
+        setFormData({ name: '', tel: '', email: '', service: '', location: '', contact_extra: '', images: [] }); // Resetear formulario incluyendo email
         setSelectedFiles([]);
         setAcceptedPolicy(false);
       } else {
@@ -109,6 +110,7 @@ function ContactForm() {
           onChange={handleChange}
           required
           maxLength="9"
+          pattern="[6-9][0-9]{8}"
         />
 
 
@@ -123,6 +125,17 @@ function ContactForm() {
 
 
 
+
+        <input
+          type="text"
+          name="contact_extra"
+          value={formData.contact_extra}
+          onChange={handleChange}
+          style={{ display: 'none' }}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
 
         <input type="file" id="file-upload" name="image" multiple onChange={handleFileChange} style={{ display: 'none' }} />
         <label htmlFor="file-upload" className="custom-file-upload">Haz click y sube fotos de las prendas</label>
